@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E-Kalma is a student mental health and wellness platform for mood tracking, guided journaling, daily self-care plans, AI support, Calm Coins, and counselor workflows.">
+  <meta name="theme-color" content="#0F5132">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="E-Kalma">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <title>E-Kalma | Student Mental Wellness Platform</title>
+
+  <style>
+    :root {
+      --ek-deep: #061b13;
+      --ek-forest: #123524;
+      --ek-green: #0f5132;
+      --ek-green-2: #157347;
+      --ek-leaf: #58c164;
+      --ek-sage: #a8bf66;
+      --ek-mint: #eaf8e8;
+      --ek-paper: #f9fcf7;
+      --ek-soft: #5a7466;
+      --ek-line: rgba(15, 81, 50, 0.14);
+      --ek-teal: #6fa7a2;
+      --ek-gold: #f8b84e;
+      --ek-coral: #ef6a58;
+      --ek-lavender: #b6b2ff;
+      --ek-shadow: 0 24px 70px rgba(18, 53, 36, 0.14);
+      --ek-shadow-soft: 0 18px 48px rgba(18, 53, 36, 0.09);
+      --bs-body-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bs-border-radius: 1rem;
+      --bs-border-radius-lg: 1.25rem;
+      --bs-border-radius-xl: 1.5rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(88, 193, 100, 0.19), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(111, 167, 162, 0.2), transparent 24%),
+        linear-gradient(180deg, #f9fcf7 0%, #eef8eb 45%, #f9fcf7 100%);
+      color: var(--ek-forest);
+      letter-spacing: -0.01em;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(15, 81, 50, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 81, 50, 0.035) 1px, transparent 1px);
+      background-size: 74px 74px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 75%);
+      content: "";
+      pointer-events: none;
+    }
+
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 8% 20%, rgba(248, 184, 78, 0.15), transparent 13%),
+        radial-gradient(circle at 90% 65%, rgba(182, 178, 255, 0.12), transparent 18%);
+      animation: auroraShift 16s ease-in-out infinite alternate;
+      content: "";
+      pointer-events: none;
+    }
+
+    ::selection {
+      background: rgba(88, 193, 100, 0.28);
+      color: var(--ek-deep);
+    }
+
+    a { text-decoration: none; }
+    img { max-width: 100%; }
+
+    section[id] { scroll-margin-top: 96px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1100;
+      transform: translateY(-150%);
+      background: var(--ek-deep);
+      color: #fff;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: transform 180ms ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .noise-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .navbar {
+      border-bottom: 1px solid rgba(15, 81, 50, 0.11);
+      background: rgba(249, 252, 247, 0.76);
+      backdrop-filter: blur(22px) saturate(1.28);
+      transition: box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .navbar.nav-scrolled {
+      background: rgba(249, 252, 247, 0.92);
+      box-shadow: 0 18px 48px rgba(18, 53, 36, 0.08);
+    }
+
+    .navbar-brand .brand-logo {
+      width: 156px;
+      height: auto;
+      object-fit: contain;
+      transition: transform 220ms ease;
+    }
+
+    .navbar-brand:hover .brand-logo {
+      transform: scale(1.025) rotate(-1deg);
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      color: var(--ek-soft);
+      font-size: 0.91rem;
+      font-weight: 850;
+      padding-inline: 0.1rem !important;
+      transition: color 180ms ease;
+    }
+
+    .navbar-nav .nav-link::after {
+      position: absolute;
+      right: 0;
+      bottom: 0.15rem;
+      left: 0;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ek-leaf), var(--ek-teal));
+      content: "";
+      transition: transform 220ms ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus,
+    .navbar-nav .nav-link.active {
+      color: var(--ek-green);
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link:focus::after,
+    .navbar-nav .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .navbar-toggler {
+      border-color: var(--ek-line);
+      border-radius: 1rem;
+    }
+
+    .btn {
+      --bs-btn-border-radius: 999px;
+      --bs-btn-font-weight: 900;
+      position: relative;
+      min-height: 48px;
+      overflow: hidden;
+      letter-spacing: -0.01em;
+      transform: translateZ(0);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .btn::before {
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      content: "";
+      transition: transform 620ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:hover::before {
+      transform: translateX(120%) skewX(-18deg);
+    }
+
+    .btn-ek-primary {
+      --bs-btn-bg: var(--ek-green);
+      --bs-btn-border-color: var(--ek-green);
+      --bs-btn-color: #fff;
+      --bs-btn-hover-bg: var(--ek-deep);
+      --bs-btn-hover-border-color: var(--ek-deep);
+      --bs-btn-hover-color: #fff;
+      box-shadow: 0 18px 40px rgba(15, 81, 50, 0.24);
+    }
+
+    .btn-ek-light {
+      --bs-btn-bg: rgba(255, 255, 255, 0.78);
+      --bs-btn-border-color: rgba(15, 81, 50, 0.18);
+      --bs-btn-color: var(--ek-green);
+      --bs-btn-hover-bg: #fff;
+      --bs-btn-hover-border-color: rgba(15, 81, 50, 0.34);
+      --bs-btn-hover-color: var(--ek-deep);
+      box-shadow: 0 14px 32px rgba(18, 53, 36, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .badge-soft {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1px solid rgba(15, 81, 50, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ek-green);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      box-shadow: 0 12px 30px rgba(18, 53, 36, 0.07);
+      backdrop-filter: blur(14px);
+    }
+
+    .badge-soft::before {
+      width: 0.58rem;
+      height: 0.58rem;
+      border-radius: 50%;
+      background: var(--ek-leaf);
+      box-shadow: 0 0 0 8px rgba(88, 193, 100, 0.13);
+      content: "";
+      animation: badgePulse 1.9s ease-in-out infinite;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 74px);
+      overflow: hidden;
+      border-bottom: 1px solid var(--ek-line);
+      background:
+        linear-gradient(90deg, rgba(249, 252, 247, 0.99) 0%, rgba(249, 252, 247, 0.91) 35%, rgba(249, 252, 247, 0.5) 65%, rgba(249, 252, 247, 0.08) 100%),
+        url("images/ekalma-landing-hero.png");
+      background-position: center, center right;
+      background-repeat: no-repeat;
+      background-size: cover, cover;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(88, 193, 100, 0.22), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 35rem;
+      height: 35rem;
+      top: -12rem;
+      right: -8rem;
+      animation: floatBlob 12s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      width: 26rem;
+      height: 26rem;
+      bottom: -10rem;
+      left: 18%;
+      background: radial-gradient(circle, rgba(248, 184, 78, 0.18), transparent 68%);
+      animation: floatBlob 15s ease-in-out infinite alternate-reverse;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      right: clamp(1rem, 7vw, 8rem);
+      top: 18%;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(15, 81, 50, 0.16);
+      border-radius: 50%;
+      animation: rotateSlow 20s linear infinite;
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ek-leaf);
+      box-shadow: 0 14px 30px rgba(15, 81, 50, 0.22);
+      content: "";
+    }
+
+    .hero-orbit::before {
+      top: -9px;
+      left: calc(50% - 9px);
+    }
+
+    .hero-orbit::after {
+      right: 10px;
+      bottom: 18px;
+      background: var(--ek-gold);
+    }
+
+    .hero-logo {
+      width: min(430px, 100%);
+      height: auto;
+      filter: drop-shadow(0 18px 32px rgba(18, 53, 36, 0.12));
+      animation: heroRise 800ms ease both;
+    }
+
+    .hero-lede {
+      max-width: 760px;
+      color: var(--ek-deep);
+      font-size: clamp(1.5rem, 2.7vw, 2.45rem);
+      font-weight: 950;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      color: #335b44;
+      font-size: 1.08rem;
+      font-weight: 650;
+    }
+
+    .hero-highlight {
+      display: inline;
+      background: linear-gradient(180deg, transparent 54%, rgba(88, 193, 100, 0.25) 54%);
+      color: var(--ek-deep);
+    }
+
+    .metric-card {
+      min-height: 124px;
+      border: 1px solid rgba(15, 81, 50, 0.12);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: var(--ek-shadow-soft);
+      backdrop-filter: blur(16px);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-5px) rotate(-0.5deg);
+      box-shadow: 0 30px 70px rgba(18, 53, 36, 0.14);
+    }
+
+    .metric-card strong {
+      color: var(--ek-green);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .metric-card span {
+      color: var(--ek-soft);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .hero-panel {
+      position: relative;
+      border: 1px solid rgba(15, 81, 50, 0.13);
+      background: rgba(255, 255, 255, 0.83);
+      box-shadow: var(--ek-shadow);
+      backdrop-filter: blur(18px) saturate(1.2);
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+
+    .hero-panel::after {
+      position: absolute;
+      right: 18px;
+      top: -18px;
+      width: 76px;
+      height: 76px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--ek-leaf), var(--ek-teal));
+      box-shadow: 0 22px 42px rgba(15, 81, 50, 0.2);
+      content: "";
+      transform: rotate(15deg);
+      z-index: -1;
+    }
+
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .mood-choice {
+      position: relative;
+      display: flex;
+      min-height: 82px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      border: 1px solid rgba(15, 81, 50, 0.11);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ek-deep);
+      box-shadow: 0 12px 24px rgba(18, 53, 36, 0.08);
+      animation: moodPop 650ms cubic-bezier(.2,.9,.2,1) both;
+      animation-delay: var(--mood-delay, 0ms);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+      cursor: pointer;
+    }
+
+    .mood-choice::before {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent);
+      content: "";
+      pointer-events: none;
+    }
+
+    .mood-choice:hover,
+    .mood-choice:focus {
+      transform: translateY(-7px) scale(1.03);
+      border-color: rgba(15, 81, 50, 0.24);
+      background: #fff;
+      box-shadow: 0 22px 42px rgba(18, 53, 36, 0.14);
+      outline: none;
+    }
+
+    .mood-emoji {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 12px 24px rgba(18, 53, 36, 0.14);
+    }
+
+    .mood-label {
+      color: var(--ek-deep);
+      font-size: 0.7rem;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    .mood-awful .mood-emoji { background: var(--ek-coral); }
+    .mood-sad .mood-emoji { background: var(--ek-gold); }
+    .mood-okay .mood-emoji { background: #607082; }
+    .mood-good .mood-emoji { background: var(--ek-teal); }
+    .mood-great .mood-emoji { background: var(--ek-leaf); }
+
+    .section-padding { padding: 6.25rem 0; }
+    .min-vh-75 { min-height: 75vh; }
+    .fw-black { font-weight: 950 !important; }
+
+    .section-kicker {
+      color: var(--ek-green);
+      font-size: 0.76rem;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      color: var(--ek-deep);
+      font-size: clamp(2.15rem, 4vw, 3.65rem);
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .section-copy {
+      color: var(--ek-soft);
+      font-weight: 660;
+      line-height: 1.75;
+    }
+
+    .signal-strip {
+      position: relative;
+      border-bottom: 1px solid var(--ek-line);
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(16px);
+    }
+
+    .signal-item {
+      position: relative;
+      min-height: 158px;
+      overflow: hidden;
+      border-right: 1px solid var(--ek-line);
+      padding: 1.65rem;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .signal-item::before {
+      position: absolute;
+      inset: auto 1rem 1rem auto;
+      width: 4.5rem;
+      height: 4.5rem;
+      transform: scale(0.6);
+      border-radius: 50%;
+      background: rgba(88, 193, 100, 0.11);
+      content: "";
+      opacity: 0;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .signal-item:hover {
+      background: rgba(233, 248, 232, 0.52);
+      transform: translateY(-2px);
+    }
+
+    .signal-item:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .signal-item:last-child { border-right: 0; }
+
+    .signal-item span {
+      color: var(--ek-sage);
+      font-size: 0.75rem;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .signal-item strong {
+      display: block;
+      margin-top: 0.45rem;
+      color: var(--ek-deep);
+      line-height: 1.2;
+      font-size: 1.04rem;
+    }
+
+    .signal-item p {
+      margin: 0.55rem 0 0;
+      color: var(--ek-soft);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .product-showcase {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--ek-line);
+      background:
+        radial-gradient(circle at 84% 12%, rgba(88, 193, 100, 0.16), transparent 18%),
+        linear-gradient(180deg, #fff, #f3faf1);
+    }
+
+    .product-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(15, 81, 50, 0.12);
+      background: var(--ek-mint);
+      box-shadow: 0 34px 100px rgba(18, 53, 36, 0.2);
+      transform: perspective(1200px) rotateY(-3deg) rotateX(2deg);
+      transition: transform 260ms ease, box-shadow 260ms ease;
+    }
+
+    .product-frame:hover {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+      box-shadow: 0 42px 110px rgba(18, 53, 36, 0.22);
+    }
+
+    .product-frame img {
+      width: 100%;
+      min-height: 430px;
+      object-fit: cover;
+      transform: scale(1.015);
+      transition: transform 500ms ease;
+    }
+
+    .product-frame:hover img { transform: scale(1.055); }
+
+    .floating-stat {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .floating-stat .card {
+      border-color: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(18, 53, 36, 0.12);
+      transition: transform 180ms ease;
+    }
+
+    .floating-stat .card:hover { transform: translateY(-5px); }
+
+    .feature-card,
+    .plan-card,
+    .portal-card,
+    .journey-card {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--ek-line);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: var(--ek-shadow-soft);
+      backdrop-filter: blur(14px);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .feature-card::before,
+    .plan-card::before,
+    .portal-card::before,
+    .journey-card::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ek-leaf), var(--ek-teal), var(--ek-gold));
+      content: "";
+    }
+
+    .feature-card::after,
+    .plan-card::after,
+    .portal-card::after {
+      position: absolute;
+      right: -52px;
+      bottom: -52px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(88, 193, 100, 0.1);
+      content: "";
+      transition: transform 240ms ease, opacity 240ms ease;
+    }
+
+    .feature-card:hover,
+    .plan-card:hover,
+    .portal-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(15, 81, 50, 0.24);
+      box-shadow: 0 30px 78px rgba(18, 53, 36, 0.15);
+    }
+
+    .feature-card:hover::after,
+    .plan-card:hover::after,
+    .portal-card:hover::after {
+      transform: scale(1.28);
+      opacity: 0.85;
+    }
+
+    .feature-code {
+      position: relative;
+      z-index: 1;
+      display: inline-grid;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      background: linear-gradient(135deg, #eaf8e8, #ffffff);
+      color: var(--ek-green);
+      font-size: 0.8rem;
+      font-weight: 950;
+      box-shadow: inset 0 0 0 1px rgba(15, 81, 50, 0.08), 0 12px 28px rgba(18, 53, 36, 0.08);
+    }
+
+    .feature-card h3,
+    .plan-card h3,
+    .portal-card h3,
+    .journey-card h3 {
+      position: relative;
+      z-index: 1;
+      color: var(--ek-deep);
+      font-weight: 950;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .feature-card p,
+    .plan-card p,
+    .portal-card p,
+    .journey-card p {
+      position: relative;
+      z-index: 1;
+      color: var(--ek-soft);
+      font-weight: 620;
+      line-height: 1.65;
+    }
+
+    .journey-band {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--ek-line);
+      border-bottom: 1px solid var(--ek-line);
+      background:
+        linear-gradient(180deg, rgba(233, 248, 232, 0.92), rgba(248, 251, 246, 0.96)),
+        url("images/ekalma-landing-hero.png");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .journey-band::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-80%);
+      content: "";
+      animation: sectionShine 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .phone-shell {
+      position: relative;
+      max-width: 370px;
+      margin: 0 auto;
+      border: 12px solid #0d2418;
+      background: linear-gradient(180deg, #fbfcfa, #f4faf1);
+      box-shadow: 0 34px 100px rgba(18, 53, 36, 0.24);
+      transform: perspective(900px) rotateY(4deg);
+      animation: phoneFloat 5.8s ease-in-out infinite;
+    }
+
+    .phone-shell::before {
+      position: absolute;
+      inset: -24px;
+      z-index: -1;
+      border-radius: 42px;
+      background: radial-gradient(circle, rgba(88, 193, 100, 0.28), transparent 65%);
+      content: "";
+      animation: breatheGlow 3.2s ease-in-out infinite;
+    }
+
+    .phone-speaker {
+      width: 96px;
+      height: 10px;
+      border-radius: 999px;
+      background: #0d2418;
+    }
+
+    .app-mini-card {
+      border: 1px solid rgba(15, 81, 50, 0.09);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 26px rgba(18, 53, 36, 0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .phone-mood-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+      margin-top: 0.85rem;
+    }
+
+    .phone-mood {
+      display: grid;
+      place-items: center;
+      min-height: 54px;
+      border-radius: 0.9rem;
+      background: #f3f7ef;
+      font-size: 1.2rem;
+      animation: moodPop 650ms cubic-bezier(.2,.9,.2,1) both;
+      animation-delay: var(--mood-delay, 0ms);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .phone-mood small {
+      display: block;
+      margin-top: 0.12rem;
+      color: var(--ek-soft);
+      font-size: 0.48rem;
+      font-weight: 900;
+    }
+
+    .phone-mood:hover {
+      transform: translateY(-4px);
+      background: #fff;
+    }
+
+    .plan-step {
+      display: grid;
+      grid-template-columns: 18px 1fr 42px;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .step-ring {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--ek-sage);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(168, 191, 102, 0.12);
+    }
+
+    .plan-mini {
+      min-width: 0;
+      background: #f3f7ef;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .plan-step:hover .plan-mini {
+      transform: translateX(4px);
+      background: #eaf8e8;
+    }
+
+    .plan-mini small {
+      color: var(--ek-sage);
+      font-size: 0.64rem;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .plan-mini strong {
+      display: block;
+      overflow: hidden;
+      color: var(--ek-deep);
+      font-size: 0.82rem;
+      line-height: 1.2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .plan-mini span {
+      color: var(--ek-soft);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .mini-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      background: var(--ek-mint);
+      color: var(--ek-green);
+      font-size: 0.72rem;
+      font-weight: 950;
+    }
+
+    .journey-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 1rem;
+    }
+
+    .journey-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      background: linear-gradient(135deg, var(--ek-green), var(--ek-green-2));
+      color: #fff;
+      font-weight: 950;
+      box-shadow: 0 12px 28px rgba(15, 81, 50, 0.18);
+    }
+
+    .plan-card.featured {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(88, 193, 100, 0.3), transparent 24%),
+        linear-gradient(135deg, #0f5132, #09291b);
+      color: #fff;
+      box-shadow: 0 36px 94px rgba(15, 81, 50, 0.26);
+      transform: translateY(-12px);
+    }
+
+    .plan-card.featured:hover { transform: translateY(-18px); }
+
+    .plan-card.featured h3,
+    .plan-card.featured .plan-label {
+      color: #fff;
+    }
+
+    .plan-card.featured p,
+    .plan-card.featured li {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .plan-label {
+      position: relative;
+      z-index: 1;
+      color: var(--ek-green);
+      font-size: 0.76rem;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .check-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.8rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 0.65rem;
+      color: var(--ek-soft);
+      font-weight: 760;
+    }
+
+    .check-list li::before {
+      display: grid;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(88, 193, 100, 0.12);
+      color: var(--ek-green);
+      font-size: 0.78rem;
+      font-weight: 950;
+      content: "✓";
+    }
+
+    .plan-card.featured .check-list li::before {
+      background: rgba(255, 255, 255, 0.14);
+      color: #d9f2bd;
+    }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(7, 31, 21, 0.97), rgba(15, 81, 50, 0.96)),
+        url("images/ekalma-landing-hero.png");
+      background-position: center;
+      background-size: cover;
+      box-shadow: 0 32px 90px rgba(18, 53, 36, 0.2);
+    }
+
+    .cta-panel::before {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(248, 184, 78, 0.22), transparent 20%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 42%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .cta-panel::after {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 145px;
+      height: 145px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 50%;
+      content: "";
+      animation: rotateSlow 18s linear infinite;
+    }
+
+    .cta-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .download-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--ek-line);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(233, 248, 232, 0.92)),
+        url("images/ekalma-landing-hero.png");
+      background-position: center;
+      background-size: cover;
+      box-shadow: 0 28px 80px rgba(18, 53, 36, 0.14);
+    }
+
+    .download-panel::after {
+      position: absolute;
+      right: -6rem;
+      bottom: -6rem;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 50%;
+      background: rgba(88, 193, 100, 0.14);
+      content: "";
+    }
+
+    .download-logo {
+      width: min(220px, 100%);
+      height: auto;
+    }
+
+    .download-detail {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(15, 81, 50, 0.12);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 52px rgba(18, 53, 36, 0.09);
+    }
+
+    .accordion {
+      --bs-accordion-border-color: var(--ek-line);
+      --bs-accordion-border-radius: 1rem;
+      --bs-accordion-inner-border-radius: 1rem;
+      --bs-accordion-active-bg: #f3f8ef;
+      --bs-accordion-active-color: var(--ek-deep);
+      --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(88, 193, 100, 0.22);
+      overflow: hidden;
+    }
+
+    .accordion-button {
+      color: var(--ek-deep);
+      font-weight: 900;
+    }
+
+    .accordion-body {
+      color: var(--ek-soft);
+      font-weight: 620;
+      line-height: 1.65;
+    }
+
+    footer {
+      border-top: 1px solid var(--ek-line);
+      color: var(--ek-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(16px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { --delay: 90ms; }
+    .stagger-2 { --delay: 170ms; }
+    .stagger-3 { --delay: 250ms; }
+    .stagger-4 { --delay: 330ms; }
+    .stagger-5 { --delay: 410ms; }
+    .stagger-6 { --delay: 490ms; }
+
+    @keyframes auroraShift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-2%, 1.5%, 0) scale(1.06); }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(88, 193, 100, 0.12); }
+      50% { box-shadow: 0 0 0 12px rgba(88, 193, 100, 0.04); }
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-26px, 22px, 0) scale(1.08); }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(0.6deg); }
+    }
+
+    @keyframes moodPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.84); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sectionShine {
+      0%, 38% { transform: translateX(-95%); opacity: 0; }
+      50% { opacity: 1; }
+      72%, 100% { transform: translateX(95%); opacity: 0; }
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: perspective(900px) rotateY(4deg) translateY(0); }
+      50% { transform: perspective(900px) rotateY(0deg) translateY(-12px); }
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.04); opacity: 0.9; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .hero {
+        min-height: auto;
+        background-image:
+          linear-gradient(90deg, rgba(249, 252, 247, 0.96), rgba(249, 252, 247, 0.72)),
+          url("images/ekalma-landing-hero.png");
+        background-position: center;
+      }
+
+      .hero-orbit { display: none; }
+
+      .signal-item:nth-child(2) { border-right: 0; }
+
+      .floating-stat {
+        position: static;
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      .product-frame,
+      .phone-shell {
+        transform: none;
+      }
+
+      .plan-card.featured { transform: none; }
+
+      .plan-card.featured:hover { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-lede { font-size: 1.38rem; }
+
+      .section-padding { padding: 4.25rem 0; }
+
+      .mood-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mood-choice {
+        min-height: 58px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding-inline: 0.85rem;
+      }
+
+      .signal-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--ek-line);
+        padding: 1.35rem 0;
+      }
+
+      .signal-item:last-child { border-bottom: 0; }
+
+      .product-frame img { min-height: 300px; }
+
+      .phone-shell { border-width: 9px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg sticky-top py-3" id="siteNavbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="E-Kalma home">
+        <img class="brand-logo" src="images/e_kalma_logo_wordmark.png" alt="E-Kalma">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 pt-3 pt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portal">Counselors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#download">Download</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero d-flex align-items-center" id="home">
+      <span class="hero-orbit" aria-hidden="true"></span>
+
+      <div class="container py-5 position-relative">
+        <div class="row min-vh-75 align-items-center g-5">
+          <div class="col-lg-8 py-5">
+            <span class="badge-soft mb-4 reveal">Student wellness platform</span>
+
+            <h1 class="visually-hidden">E-Kalma</h1>
+
+            <img class="hero-logo mb-4 reveal stagger-1" src="images/e_kalma_logo_wordmark.png" alt="E-Kalma">
+
+            <p class="hero-lede mb-3 reveal stagger-2">
+              Premium digital support for <span class="hero-highlight">mood tracking, reflection, self-care,</span> and counselor connection.
+            </p>
+
+            <p class="hero-copy mb-4 reveal stagger-3">
+              A calm, guided wellness experience for students who need daily check-ins, personalized plans, safer journaling, Lau support, and structured counselor pathways.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4 reveal stagger-4" aria-label="Platform highlights">
+              <span class="badge text-bg-light border border-success-subtle rounded-pill px-3 py-2 fw-bold text-success-emphasis">Student app</span>
+              <span class="badge text-bg-light border border-success-subtle rounded-pill px-3 py-2 fw-bold text-success-emphasis">Counselor workflows</span>
+              <span class="badge text-bg-light border border-success-subtle rounded-pill px-3 py-2 fw-bold text-success-emphasis">Plan-aware support</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-5 reveal stagger-5">
+              <a class="btn btn-ek-primary px-4" href="#features">Explore platform</a>
+              <a class="btn btn-ek-light px-4" href="#experience">View experience</a>
+            </div>
+
+            <div class="row g-3 reveal stagger-6">
+              <div class="col-sm-4">
+                <div class="metric-card card rounded-4 p-3">
+                  <strong>14 days</strong>
+                  <span class="d-block mt-2">Student Plus trial model</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="metric-card card rounded-4 p-3">
+                  <strong>24/7</strong>
+                  <span class="d-block mt-2">self-care toolkit access</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="metric-card card rounded-4 p-3">
+                  <strong>Guided</strong>
+                  <span class="d-block mt-2">AI plus counselor pathway</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 d-none d-lg-block">
+            <div class="hero-panel rounded-5 p-3 reveal stagger-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <strong class="text-dark">How do you feel today?</strong>
+                <span class="small fw-bold text-secondary">Daily check-in</span>
+              </div>
+
+              <div class="mood-row mb-3" aria-label="Mood choices">
+                <button class="mood-choice mood-awful" style="--mood-delay:0ms" type="button" aria-label="Awful mood">
+                  <span class="mood-emoji">😣</span>
+                  <span class="mood-label">Awful</span>
+                </button>
+                <button class="mood-choice mood-sad" style="--mood-delay:80ms" type="button" aria-label="Sad mood">
+                  <span class="mood-emoji">😟</span>
+                  <span class="mood-label">Sad</span>
+                </button>
+                <button class="mood-choice mood-okay" style="--mood-delay:160ms" type="button" aria-label="Okay mood">
+                  <span class="mood-emoji">😐</span>
+                  <span class="mood-label">Okay</span>
+                </button>
+                <button class="mood-choice mood-good" style="--mood-delay:240ms" type="button" aria-label="Good mood">
+                  <span class="mood-emoji">🙂</span>
+                  <span class="mood-label">Good</span>
+                </button>
+                <button class="mood-choice mood-great" style="--mood-delay:320ms" type="button" aria-label="Great mood">
+                  <span class="mood-emoji">😄</span>
+                  <span class="mood-label">Great</span>
+                </button>
+              </div>
+
+              <div class="progress rounded-pill mb-3" role="progressbar" aria-label="Mood completion progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+                <div class="progress-bar bg-success" style="width: 64%;"></div>
+              </div>
+
+              <div class="border rounded-4 p-3 bg-light">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="step-ring"></span>
+                  <div class="flex-grow-1">
+                    <strong class="d-block text-dark">Reflection Journal</strong>
+                    <span class="small fw-bold text-secondary">2 - 4 mins &bull; 20 Calm Coins</span>
+                  </div>
+                  <span class="mini-icon rounded-3">JR</span>
+                </div>
+              </div>
+
+              <div class="border rounded-4 p-3 bg-white mt-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mood-emoji" style="width: 38px; height: 38px; font-size: 1rem; background: var(--ek-leaf);">+</span>
+                  <div>
+                    <strong class="d-block text-dark">Next gentle step</strong>
+                    <span class="small fw-bold text-secondary">Try a 2-minute breathing reset</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-strip">
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="signal-item">
+              <span>01</span>
+              <strong>Understand emotional patterns.</strong>
+              <p>Mood history, notes, and calendar views help students recognize what affects their day.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 reveal stagger-1">
+            <div class="signal-item">
+              <span>02</span>
+              <strong>Turn check-ins into action.</strong>
+              <p>Daily wellness plans translate onboarding answers into short guided activities.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 reveal stagger-2">
+            <div class="signal-item">
+              <span>03</span>
+              <strong>Keep support reachable.</strong>
+              <p>Lau, safety tools, and counselor paths help students know where to go next.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 reveal stagger-3">
+            <div class="signal-item">
+              <span>04</span>
+              <strong>Build consistency gently.</strong>
+              <p>Calm Coins, streaks, and achievements make healthy routines easier to repeat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-showcase section-padding" id="experience">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <span class="section-kicker">Designed for focus</span>
+            <h2 class="section-title mt-2 mb-3">A wellness experience that feels calm from the first tap.</h2>
+            <p class="section-copy mb-4">
+              The interface keeps each step intentional: check in, understand what changed, complete a short activity, and know when to reach out for more support.
+            </p>
+            <div class="list-group rounded-4 shadow-sm overflow-hidden">
+              <div class="list-group-item border-success-subtle py-3 fw-bold">Low-friction mood and journal flows</div>
+              <div class="list-group-item border-success-subtle py-3 fw-bold">Daily activities sized for student schedules</div>
+              <div class="list-group-item border-success-subtle py-3 fw-bold">Counselor support paths kept visible and responsible</div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal stagger-2">
+            <figure class="product-frame rounded-5 mb-0">
+              <img src="images/ekalma-landing-hero.png" alt="E-Kalma mobile app interface showing mood tracking, journaling, and counselor support">
+              <figcaption class="floating-stat">
+                <span class="card rounded-4 p-3">
+                  <strong class="text-dark fs-5 lh-1">3/5</strong>
+                  <span class="small fw-bold text-secondary mt-1">daily plan progress</span>
+                </span>
+                <span class="card rounded-4 p-3">
+                  <strong class="text-dark fs-5 lh-1">7 days</strong>
+                  <span class="small fw-bold text-secondary mt-1">habit streak sample</span>
+                </span>
+                <span class="card rounded-4 p-3">
+                  <strong class="text-dark fs-5 lh-1">14 days</strong>
+                  <span class="small fw-bold text-secondary mt-1">Student Plus trial</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="features">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-kicker">Feature system</span>
+            <h2 class="section-title mt-2 mb-3">A calmer product system for everyday student support.</h2>
+            <p class="section-copy mb-0">Every feature guides students through small, meaningful wellness actions they can repeat throughout the week.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-4 reveal">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">MT</span>
+              <h3 class="h5 mb-2">Mood Tracking</h3>
+              <p class="mb-0">Record daily moods and view emotional patterns through weekly, monthly, and yearly mood calendars.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4 reveal stagger-1">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">DP</span>
+              <h3 class="h5 mb-2">Personalized Daily Plans</h3>
+              <p class="mb-0">Daily routines adapt to onboarding answers, stress level, sleep quality, and wellness goals.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4 reveal stagger-2">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">SC</span>
+              <h3 class="h5 mb-2">Interactive Self-Care</h3>
+              <p class="mb-0">Breathing, grounding, gratitude, stretching, and hydration activities use clear guided flows.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4 reveal stagger-3">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">JR</span>
+              <h3 class="h5 mb-2">Guided Journaling</h3>
+              <p class="mb-0">Safe reflection prompts help users organize thoughts, notice patterns, and express what they feel.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4 reveal stagger-4">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">LA</span>
+              <h3 class="h5 mb-2">Chat with Lau</h3>
+              <p class="mb-0">Lau offers gentle check-ins, self-care suggestions, and reminders to seek counselor support when needed.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-4 reveal stagger-5">
+            <article class="feature-card card rounded-5 p-4">
+              <span class="feature-code rounded-4 mb-4">CC</span>
+              <h3 class="h5 mb-2">Calm Coins & Rewards</h3>
+              <p class="mb-0">Students earn coins and achievements for completing wellness tasks and building healthy habits.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-band section-padding" aria-labelledby="journey-title">
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="phone-shell rounded-5 p-3">
+              <div class="phone-speaker mx-auto mb-4"></div>
+
+              <div class="d-flex justify-content-between small fw-bold text-dark mb-3">
+                <span>9:41</span>
+                <span>LTE 100%</span>
+              </div>
+
+              <div class="app-mini-card rounded-4 p-3 mb-3">
+                <strong class="text-dark">How do you feel today?</strong>
+                <div class="phone-mood-row" aria-label="Mobile mood choices">
+                  <span class="phone-mood" style="--mood-delay:0ms">😣<small>Awful</small></span>
+                  <span class="phone-mood" style="--mood-delay:80ms">😟<small>Sad</small></span>
+                  <span class="phone-mood" style="--mood-delay:160ms">😐<small>Okay</small></span>
+                  <span class="phone-mood" style="--mood-delay:240ms">🙂<small>Good</small></span>
+                  <span class="phone-mood" style="--mood-delay:320ms">😄<small>Great</small></span>
+                </div>
+              </div>
+
+              <div class="app-mini-card rounded-4 p-3 mb-3">
+                <div class="d-flex justify-content-between fw-bold text-dark mb-3">
+                  <span>Your plans today</span>
+                  <span class="text-success">3/5</span>
+                </div>
+
+                <div class="plan-step mb-2">
+                  <span class="step-ring"></span>
+                  <div class="plan-mini rounded-3 p-2">
+                    <small>Mindfulness</small>
+                    <strong>Mood Check-in</strong>
+                    <span>1 min</span>
+                  </div>
+                  <span class="mini-icon rounded-3">MT</span>
+                </div>
+
+                <div class="plan-step mb-2">
+                  <span class="step-ring"></span>
+                  <div class="plan-mini rounded-3 p-2">
+                    <small>Breathing</small>
+                    <strong>Deep Breath Dynamics</strong>
+                    <span>2 - 5 mins</span>
+                  </div>
+                  <span class="mini-icon rounded-3">BR</span>
+                </div>
+
+                <div class="plan-step">
+                  <span class="step-ring"></span>
+                  <div class="plan-mini rounded-3 p-2">
+                    <small>Smart Journal</small>
+                    <strong>Reflection Journal</strong>
+                    <span>2 - 4 mins</span>
+                  </div>
+                  <span class="mini-icon rounded-3">JR</span>
+                </div>
+              </div>
+
+              <div class="app-mini-card rounded-4 p-3">
+                <strong class="text-dark">Calm Coins</strong>
+                <p class="small fw-bold text-secondary mb-0 mt-1">Earn rewards by completing wellness activities.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal stagger-2">
+            <article class="journey-card card rounded-5 p-4 p-lg-5">
+              <span class="section-kicker">Daily wellness flow</span>
+              <h2 class="section-title mt-2 mb-3" id="journey-title">Personal support that starts with a simple check-in.</h2>
+              <p class="section-copy mb-4">E-Kalma turns a student's current mood, goals, and routine into a clear set of daily actions instead of generic advice.</p>
+
+              <div class="d-grid gap-4">
+                <div class="journey-step">
+                  <span class="journey-number rounded-4">1</span>
+                  <div>
+                    <h3 class="h5 mb-1">Check in with mood and sleep.</h3>
+                    <p class="mb-0">The app captures how the student feels before recommending the next step.</p>
+                  </div>
+                </div>
+
+                <div class="journey-step">
+                  <span class="journey-number rounded-4">2</span>
+                  <div>
+                    <h3 class="h5 mb-1">Complete a short guided activity.</h3>
+                    <p class="mb-0">Breathing, grounding, journaling, and gratitude tasks stay quick enough for school days.</p>
+                  </div>
+                </div>
+
+                <div class="journey-step">
+                  <span class="journey-number rounded-4">3</span>
+                  <div>
+                    <h3 class="h5 mb-1">Escalate when support is needed.</h3>
+                    <p class="mb-0">Lau, safety tools, and counselor paths help students move toward appropriate support.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="plans">
+      <div class="container">
+        <div class="row align-items-end g-4 mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-kicker">Adaptive plans</span>
+            <h2 class="section-title mt-2 mb-0">Wellness plans that adapt to the user.</h2>
+          </div>
+          <div class="col-lg-4">
+            <p class="section-copy mb-0">E-Kalma turns onboarding answers into helpful daily actions instead of giving generic recommendations.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4 reveal">
+            <article class="plan-card card rounded-5 p-4">
+              <span class="plan-label mb-3">Starter</span>
+              <h3 class="h4 mb-2">Starter Plan</h3>
+              <p>For students who need a light daily wellness routine.</p>
+              <ul class="check-list mt-4 mb-0">
+                <li>Mood check-in</li>
+                <li>Short journal prompt</li>
+                <li>Gratitude moment</li>
+                <li>Calm Coins reward</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-4 reveal stagger-1">
+            <article class="plan-card featured card rounded-5 p-4">
+              <span class="plan-label mb-3">Guided</span>
+              <h3 class="h4 mb-2">Guided Support Plan</h3>
+              <p>For users who report frequent stress, low sleep quality, or stronger support needs.</p>
+              <ul class="check-list mt-4 mb-0">
+                <li>Grounding exercise</li>
+                <li>Deep breathing activity</li>
+                <li>Reflection journal</li>
+                <li>Suggested counselor support</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-4 reveal stagger-2">
+            <article class="plan-card card rounded-5 p-4">
+              <span class="plan-label mb-3">Growth</span>
+              <h3 class="h4 mb-2">Growth Plan</h3>
+              <p>For users building long-term emotional awareness.</p>
+              <ul class="check-list mt-4 mb-0">
+                <li>Mood analytics</li>
+                <li>Achievement badges</li>
+                <li>Safe community sharing</li>
+                <li>Daily habit streaks</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding pt-0" id="portal">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-kicker">Support ecosystem</span>
+            <h2 class="section-title mt-2 mb-3">Student app plus counselor support.</h2>
+            <p class="section-copy mb-0">The student experience and counselor workflows are designed to work together without making support feel difficult to reach.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6 reveal">
+            <article class="portal-card card rounded-5 p-4 p-lg-5">
+              <span class="feature-code rounded-4 mb-4">ST</span>
+              <h3 class="h4 mb-2">Student Mobile App</h3>
+              <p>Students can register, answer wellness questions, complete daily plans, chat with Lau, journal, and connect with counselors.</p>
+              <ul class="check-list mt-4 mb-0">
+                <li>Mood, journal, safety, and rewards features</li>
+                <li>Student Plus trial and plan-aware counselor access</li>
+                <li>Guided routines for everyday emotional support</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-6 reveal stagger-1">
+            <article class="portal-card card rounded-5 p-4 p-lg-5">
+              <span class="feature-code rounded-4 mb-4">CO</span>
+              <h3 class="h4 mb-2">Counselor Website Portal</h3>
+              <p>Counselors can be managed through the website, view student requests, and respond through a structured support dashboard.</p>
+              <ul class="check-list mt-4 mb-0">
+                <li>Counselor profile publishing</li>
+                <li>Student request and case board workflows</li>
+                <li>Private support sessions and response tracking</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding pt-0" id="faq">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5 reveal">
+            <span class="section-kicker">Important details</span>
+            <h2 class="section-title mt-2 mb-3">Clear, responsible wellness support.</h2>
+            <p class="section-copy mb-0">E-Kalma is designed for student wellness routines and counselor workflows. It should not replace emergency care or professional medical advice.</p>
+          </div>
+
+          <div class="col-lg-7 reveal stagger-1">
+            <div class="accordion shadow-sm" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    What is E-Kalma for?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    E-Kalma supports daily student wellness through mood tracking, journaling, self-care activities, rewards, AI support, and counselor pathways.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    Does Lau replace a counselor?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    No. Lau can offer gentle reflection prompts and self-care suggestions, but counselor support, trusted adults, and emergency services remain important when students need direct help.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    How does counselor access fit in?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Counselor access can be plan-aware, with Student Plus or Campus Care workflows unlocking counselor directory, booking, requests, and support dashboard features.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <div class="cta-panel rounded-5 p-4 p-lg-5 text-white reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="section-kicker text-white-50">Built for student wellness</span>
+              <h2 class="display-6 fw-black mt-2 mb-3">A calmer digital wellness journey starts with one honest check-in.</h2>
+              <p class="text-white-50 fw-semibold mb-0">E-Kalma helps students take small daily steps toward emotional awareness, guided reflection, and responsible support.</p>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card rounded-5 border-0 bg-white bg-opacity-10 text-white p-4">
+                <strong class="fs-5">Website focus</strong>
+                <p class="text-white-50 fw-semibold mb-0 mt-2">This landing page keeps the experience focused on the product story, student trust, and counselor support pathway.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5" id="download">
+      <div class="container">
+        <div class="download-panel rounded-5 p-4 p-lg-5 reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <span class="section-kicker">Download the app</span>
+              <h2 class="section-title mt-2 mb-3">Install E-Kalma on your Android device.</h2>
+              <p class="section-copy mb-0">
+                Download the latest Android APK for phone testing and student wellness access. After downloading, open the file on your Android device and follow the install prompt.
+              </p>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="download-detail rounded-5 p-4">
+                <div class="d-flex align-items-start gap-3 mb-4">
+                  <img class="download-logo" src="images/e_kalma_logo_wordmark.png" alt="E-Kalma">
+                  <div class="visually-hidden">
+                    <h3 class="h5 fw-black text-dark mb-1">E-Kalma Android App</h3>
+                  </div>
+                </div>
+
+                <p class="small fw-bold text-secondary mb-3">Android APK file, approximately 56.8 MB</p>
+
+                <a class="btn btn-ek-primary w-100 px-4" href="downloads/e-kalma.apk" download>
+                  Download Android App
+                </a>
+
+                <p class="small fw-semibold text-secondary mb-0 mt-3">
+                  Android may ask you to allow installation from your browser before installing the APK.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <span>&copy; 2026 E-Kalma. Your Mind. Your Peace. Our Support.</span>
+      <span>E-Kalma supports wellness routines and counselor workflows.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <script>
+    const navbar = document.getElementById('siteNavbar');
+    const navLinks = [...document.querySelectorAll('.navbar-nav .nav-link')];
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setNavbarState() {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 18);
+    }
+
+    setNavbarState();
+    window.addEventListener('scroll', setNavbarState, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-40% 0px -52% 0px', threshold: 0 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const menu = document.getElementById('siteNav');
+        const bsCollapse = bootstrap.Collapse.getInstance(menu);
+        if (bsCollapse) bsCollapse.hide();
+      });
+    });
+  </script>
+</body>
+</html>

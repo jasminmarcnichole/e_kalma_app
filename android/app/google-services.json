@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "338458231932",
+    "project_id": "e-kalma",
+    "storage_bucket": "e-kalma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338458231932:android:608358f86df333bf4ef5f9",
+        "android_client_info": {
+          "package_name": "com.example.e_kalma_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJJ1hc035dWBNKtnCW2FK_TZafLHOnhW8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
